@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /workspaces/
+Disallow: /create-workspace
+
+Sitemap: https://meridian.touchsplit.io/sitemap.xml

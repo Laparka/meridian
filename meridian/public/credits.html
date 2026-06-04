@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tech stack — Meridian</title>
+    <meta name="description" content="The tools, frameworks, services, and AI assistants that went into building Meridian." />
+    <link rel="canonical" href="https://meridian.touchsplit.io/credits.html" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Meridian" />
+    <meta property="og:title" content="Tech stack — Meridian" />
+    <meta property="og:description" content="The tools, frameworks, services, and AI assistants that went into building Meridian." />
+    <meta property="og:image" content="https://meridian.touchsplit.io/og-image.png" />
+    <meta property="og:url" content="https://meridian.touchsplit.io/credits.html" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tech stack — Meridian" />
+    <meta name="twitter:description" content="The tools, frameworks, services, and AI assistants that went into building Meridian." />
+    <meta name="twitter:image" content="https://meridian.touchsplit.io/og-image.png" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/legal.css" />
+  </head>
+  <body>
+    <header class="legal-header">
+      <a href="/" class="brand">Meridian</a>
+      <a href="/" class="back-link">← Back to app</a>
+    </header>
+
+    <main class="legal-main">
+      <h1>Tech stack</h1>
+      <p class="lead">An honest inventory of what went into building Meridian.</p>
+
+      <h2>Design</h2>
+      <div class="stack-grid">
+        <div class="stack-card">
+          <h3>Tools</h3>
+          <ul>
+            <li><a href="https://stitch.withgoogle.com" target="_blank" rel="noopener noreferrer">Google Stitch</a> — UI mockups and layout generation</li>
+            <li>Gemini 3.0 Flash (via Stitch)</li>
+          </ul>
+        </div>
+        <div class="stack-card">
+          <h3>Typography</h3>
+          <ul>
+            <li>Inter (body) — Rasmus Andersson, OFL</li>
+            <li>Manrope (headlines) — Mikhail Sharanda, OFL</li>
+            <li>Self-hosted via <code>@fontsource</code></li>
+            <li><a href="https://fonts.google.com/icons" target="_blank" rel="noopener noreferrer">Material Symbols</a> (icons) — loaded from Google Fonts CDN</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Frontend</h2>
+      <div class="stack-grid">
+        <div class="stack-card">
+          <h3>Runtime</h3>
+          <ul>
+            <li>React 19</li>
+            <li>TypeScript 6 (strict)</li>
+            <li>Vite 8</li>
+          </ul>
+        </div>
+        <div class="stack-card">
+          <h3>Styling &amp; motion</h3>
+          <ul>
+            <li>Tailwind CSS v4 (CSS-first config)</li>
+            <li>framer-motion</li>
+            <li>clsx, tailwind-merge, class-variance-authority</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Architecture patterns worth naming</h2>
+      <ul>
+        <li><strong>Save Guard decorator.</strong> Debounces, cancels in-flight requests with <code>AbortController</code>, and suppresses poll-driven writes during mutations. Wraps the calendar API so consumers don't know or care.</li>
+        <li><strong>Simulated network proxy.</strong> A generic <code>Proxy</code>-based decorator that injects configurable latency and honors <code>AbortSignal</code> into the mock APIs — so rapid move-release-move interactions cancel cleanly even in demo mode.</li>
+        <li><strong>Optimistic UI with rollback.</strong> Mutations apply immediately; a snapshot stack handles concurrent optimistic updates and restores state on failure.</li>
+        <li><strong>Viewer-coordinate projection.</strong> Availability is stored in each author's timezone and re-projected to the viewer's timezone before heat-map, best-slot, or team-time calculations.</li>
+      </ul>
+
+      <h2>Infrastructure</h2>
+      <div class="stack-grid">
+        <div class="stack-card">
+          <h3>Hosting</h3>
+          <ul>
+            <li>AWS CloudFront (CDN)</li>
+            <li>AWS S3 (static assets)</li>
+            <li>AWS Route 53 (DNS)</li>
+            <li>AWS Certificate Manager (TLS)</li>
+          </ul>
+        </div>
+        <div class="stack-card">
+          <h3>Infra as code</h3>
+          <ul>
+            <li>AWS CDK (TypeScript)</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Development tooling</h2>
+      <div class="stack-grid">
+        <div class="stack-card">
+          <h3>Editors</h3>
+          <ul>
+            <li><a href="https://code.visualstudio.com" target="_blank" rel="noopener noreferrer">Visual Studio Code</a> with direct Claude integration</li>
+            <li><a href="https://cursor.com" target="_blank" rel="noopener noreferrer">Cursor IDE</a> — AI-assisted editor with agent workflows</li>
+          </ul>
+        </div>
+        <div class="stack-card">
+          <h3>AI assistants</h3>
+          <ul>
+            <li>Claude (Anthropic) — via VS Code and Cursor</li>
+            <li>Gemini 3.0 Flash (design via Stitch)</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>AI-assistance disclosure</h2>
+      <div class="callout">
+        <p>
+          Code was written collaboratively with AI coding assistants across two
+          editors: Visual Studio Code with direct Claude integration and Cursor IDE
+          with Claude-powered agents. Design layouts were generated via Google
+          Stitch with Gemini 3.0 Flash. All architectural decisions, prompt
+          direction, and final review were human.
+        </p>
+        <p>
+          Design tools were used <strong>at build time only</strong>. Your data
+          never hits Google, Anthropic, or any AI service at runtime — the app
+          doesn't call any of them once it's running in your browser.
+        </p>
+      </div>
+
+      <h2>Questions?</h2>
+      <p>
+        Reach me on <a href="https://www.linkedin.com/in/ilaparka/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+      </p>
+    </main>
+
+    <footer class="legal-footer">
+      <span class="tagline">Meridian — an internal tool for finding the best time to talk.</span>
+      <nav>
+        <a href="/about.html">About</a>
+        <a href="/credits.html">Tech stack</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="https://www.linkedin.com/in/ilaparka/" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="Contact the author on LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.27 2.38 4.27 5.47v6.27zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+      </nav>
+    </footer>
+  </body>
+</html>

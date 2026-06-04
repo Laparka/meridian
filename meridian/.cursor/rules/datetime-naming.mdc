@@ -1,0 +1,25 @@
+---
+description: DateTime property naming convention — always use Utc suffix
+globs: "**/*.ts,**/*.tsx"
+alwaysApply: false
+---
+
+# DateTime Property Naming
+
+All date-time properties that store UTC ISO-8601 strings must end with the `Utc` suffix.
+
+```typescript
+// BAD
+exportedAt: string;
+createdAt: string;
+expiresAt: string;
+
+// GOOD
+exportedAtUtc: string;
+createdAtUtc: string;
+expiresAtUtc: string;
+```
+
+When adding a new date-time field to any interface, type, or object literal, always apply the `Utc` suffix. When encountering an existing field without the suffix in code you are modifying, flag it for renaming.
+
+This applies to TypeScript interfaces, type aliases, object literals, JSON schemas, and API contracts.

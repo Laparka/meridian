@@ -1,0 +1,24 @@
+import type { APIGatewayProxyEventV2WithLambdaAuthorizer, APIGatewayProxyResultV2 } from 'aws-lambda';
+import { resolveAuthService } from '../../modules/auth';
+import { extractAuthContext } from '../../shared/auth-context';
+import { success, error } from '../../shared/http-response';
+
+type AuthorizerContext = {
+  tenantId?: string;
+  userId?: string;
+  email?: string;
+  plan?: string;
+};
+
+export async function handler(
+  event: APIGatewayProxyEventV2WithLambdaAuthorizer<AuthorizerContext>,
+): Promise<APIGatewayProxyResultV2> {
+  try {
+    const { tenantId, userId, email } = extractAuthContext(event);
+    const authService = resolveAuthService();
+    const result = await authService.getMe(tenantId, userId, email);
+    return success(200, result);
+  } catch (err) {
+    return error(err);
+  }
+}

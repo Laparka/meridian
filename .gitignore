@@ -1,0 +1,9 @@
+# Environment files with secrets
+.env
+!.env.example
+
+# CDK output
+infra/cdk.out/
+
+# Dependencies
+node_modules/

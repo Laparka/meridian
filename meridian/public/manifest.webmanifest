@@ -1,0 +1,16 @@
+{
+  "name": "Meridian — Find the Best Time to Meet With Your Team",
+  "short_name": "Meridian",
+  "description": "A scheduling tool for distributed teams to find overlapping availability across time zones.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#003546",
+  "background_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

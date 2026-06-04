@@ -1,0 +1,30 @@
+# AWS SSO profile for Meridian deployments.
+#
+# SETUP (if you don't have IAM Identity Center yet):
+#   See infra/aws-deployment-guide.md → Step 1 for full instructions.
+#   In short: AWS Console → IAM Identity Center → Enable → Create user
+#   → Create permission set → Assign to account.
+#
+# USAGE:
+#   1. Copy the [profile meridian] block below into ~/.aws/config
+#   2. Replace the placeholder values with your own
+#   3. Run: aws sso login --profile meridian    (or: npm run login)
+#   4. Run: npm run deploy                      (deploys all stacks)
+
+[profile meridian]
+# Your AWS access portal URL — shown on the IAM Identity Center dashboard
+# after enabling it. Looks like: https://d-XXXXXXXXXX.awsapps.com/start
+sso_start_url  = https://d-90660aa38a.awsapps.com/start
+
+# Region where IAM Identity Center is enabled
+sso_region     = us-east-1
+
+# Your 12-digit AWS account ID (visible in console top-right menu)
+sso_account_id = 123456789012
+
+# The permission set name you created (e.g. AdministratorAccess)
+sso_role_name  = AdministratorAccess
+
+# Default region for CDK deployments (us-east-1 recommended for CloudFront)
+region         = us-east-1
+output         = json

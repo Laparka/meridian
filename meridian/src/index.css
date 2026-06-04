@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  /* ─── Color Tokens ─── */
+  --color-primary: #003546;
+  --color-primary-container: #004d64;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #84bdd8;
+  --color-on-primary-fixed: #001f2a;
+  --color-on-primary-fixed-variant: #004d64;
+  --color-primary-fixed: #bde9ff;
+  --color-primary-fixed-dim: #95ceea;
+  --color-inverse-primary: #95ceea;
+
+  --color-secondary: #016684;
+  --color-secondary-container: #92dbfe;
+  --color-secondary-fixed: #bee9ff;
+  --color-secondary-fixed-dim: #87d0f2;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #00617e;
+  --color-on-secondary-fixed: #001f2a;
+  --color-on-secondary-fixed-variant: #004d64;
+
+  --color-tertiary: #003732;
+  --color-tertiary-container: #005049;
+  --color-tertiary-fixed: #aeefe5;
+  --color-tertiary-fixed-dim: #92d2c9;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #81c1b7;
+  --color-on-tertiary-fixed: #00201d;
+  --color-on-tertiary-fixed-variant: #005049;
+
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #93000a;
+
+  --color-surface: #f8f9fa;
+  --color-surface-dim: #d9dadb;
+  --color-surface-bright: #f8f9fa;
+  --color-surface-variant: #e1e3e4;
+  --color-surface-tint: #28657d;
+  --color-surface-container: #edeeef;
+  --color-surface-container-low: #f3f4f5;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-high: #e7e8e9;
+  --color-surface-container-highest: #e1e3e4;
+
+  --color-background: #f8f9fa;
+  --color-on-background: #191c1d;
+  --color-on-surface: #191c1d;
+  --color-on-surface-variant: #40484c;
+  --color-outline: #70787d;
+  --color-outline-variant: #c0c8cd;
+  --color-inverse-surface: #2e3132;
+  --color-inverse-on-surface: #f0f1f2;
+
+  /* ─── Meeting (Amber) Palette ─── */
+  --color-meeting-container: rgba(254, 243, 199, 0.90);
+  --color-meeting-border: #d97706;
+  --color-on-meeting: #92400e;
+  --color-on-meeting-variant: #b45309;
+
+  /* ─── Ghost Entry Overlay ─── */
+  --color-ghost-border: color-mix(in oklch, var(--color-on-primary-container) 40%, transparent);
+  --color-ghost-bg: color-mix(in oklch, var(--color-primary-container) 15%, transparent);
+
+  /* ─── Z-Index Scale ─── */
+  --z-member-strip: 5;
+  --z-highlight: 8;
+  --z-author: 10;
+  --z-meeting: 12;
+  --z-suggestion: 15;
+  --z-ghost: 20;
+  --z-nav: 50;
+  --z-modal: 60;
+
+  /* ─── Layout Heights ─── */
+  --top-bar-h-mobile: 3rem;
+  --top-bar-h: 4rem;
+  --bottom-bar-h: 4rem;
+  --footer-h: 2.25rem;
+
+  /* ─── Border Radius ─── */
+  --radius-DEFAULT: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+
+  /* ─── Font Families ─── */
+  --font-headline: "Manrope", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+}
+
+/* ─── Base Styles ─── */
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Design Utilities ─── */
+.ambient-shadow {
+  box-shadow: 0px 12px 32px rgba(25, 28, 29, 0.06);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+}
+
+.signature-gradient {
+  background: linear-gradient(135deg, #003546 0%, #004d64 100%);
+}
+
+/* ─── Navigation progress bar ─── */
+@keyframes progress {
+  0%   { transform: translateX(-100%); }
+  50%  { transform: translateX(100%); }
+  100% { transform: translateX(300%); }
+}
+
+/* ─── Highlight Jello Pop ─── */
+@keyframes jello-pop {
+  0%   { transform: scale(0.3); opacity: 0; }
+  12%  { transform: scale(1.15, 0.85); opacity: 0.95; }
+  24%  { transform: scale(0.88, 1.12); opacity: 1; }
+  36%  { transform: scale(1.08, 0.92); }
+  48%  { transform: scale(0.95, 1.05); }
+  58%  { transform: scale(1.03, 0.97); }
+  68%  { transform: scale(0.99, 1.01); }
+  76%  { transform: scale(1); }
+  88%  { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1); opacity: 0; }
+}
+.slot-highlight-overlay {
+  animation: jello-pop 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  background: var(--color-secondary-container);
+}
+
+/* ─── Custom Scrollbar ─── */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-outline-variant) transparent;
+}
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-outline-variant);
+  border-radius: 10px;
+}

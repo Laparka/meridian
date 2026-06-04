@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About — Meridian</title>
+    <meta name="description" content="Meridian is an internal team app for finding the best time to talk. Learn what it does and how to use it without an account." />
+    <link rel="canonical" href="https://meridian.touchsplit.io/about.html" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Meridian" />
+    <meta property="og:title" content="About — Meridian" />
+    <meta property="og:description" content="Meridian is an internal team app for finding the best time to talk. Learn what it does and how to use it without an account." />
+    <meta property="og:image" content="https://meridian.touchsplit.io/og-image.png" />
+    <meta property="og:url" content="https://meridian.touchsplit.io/about.html" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="About — Meridian" />
+    <meta name="twitter:description" content="Meridian is an internal team app for finding the best time to talk. Learn what it does and how to use it without an account." />
+    <meta name="twitter:image" content="https://meridian.touchsplit.io/og-image.png" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/legal.css" />
+  </head>
+  <body>
+    <header class="legal-header">
+      <a href="/" class="brand">Meridian</a>
+      <a href="/" class="back-link">← Back to app</a>
+    </header>
+
+    <main class="legal-main">
+      <h1>About Meridian</h1>
+      <p class="lead">A small scheduling tool for finding the best time to talk across a team.</p>
+
+      <h2>What this is</h2>
+      <p>
+        Meridian is an internal app built for my team. It helps us answer a simple
+        question: <em>given each person's availability and preferred collaboration
+        hours across different time zones, when should we meet?</em> The grid lets
+        you declare when you're free, overlays your teammates, and highlights the
+        best shared windows.
+      </p>
+
+      <div class="callout">
+        <p>
+          <strong>Heads up:</strong> the backend that keeps teammates in sync is
+          wired to my private workspace. Public visitors can't create accounts or
+          join my team — but you can still use the full experience offline.
+        </p>
+      </div>
+
+      <h2>How to try it without an account</h2>
+      <p>
+        Meridian supports a local-only mode where everything you enter stays in
+        your browser. You can still collaborate with others by exchanging files.
+      </p>
+      <ol>
+        <li>Open the app and fill in your weekly availability, timezone, and collaboration hours.</li>
+        <li>From the profile menu, choose <strong>Export Availability</strong>. The app generates a <code>.meridian</code> file and downloads it to your device.</li>
+        <li>Share that file with teammates. Ask them to open Meridian and do the same.</li>
+        <li>Collect their <code>.meridian</code> files and use <strong>Import Availability</strong> to load them in. You'll see everyone's overlaps, suggested best slots, and Team Best Time suggestions — all projected into your timezone.</li>
+      </ol>
+      <p>
+        Nothing is uploaded during this flow. The files are generated from data
+        you provided, and it's your responsibility to share them through a
+        channel you trust.
+      </p>
+
+      <h2>Notable design choices</h2>
+      <ul>
+        <li><strong>Timezone-aware throughout.</strong> Every slot stores its original timezone; the grid re-projects into yours so nothing shifts visually when people move countries.</li>
+        <li><strong>Optimistic UI with rollback.</strong> Drags and resizes feel instant and retry gracefully if the network hiccups.</li>
+        <li><strong>Export / import via <code>.meridian</code> files.</strong> Offline collaboration without needing shared infrastructure.</li>
+      </ul>
+      <p>
+        Curious about the stack? See the <a href="/credits.html">Tech stack page</a>.
+      </p>
+
+      <h2>Questions or feedback?</h2>
+      <p>
+        Reach me on <a href="https://www.linkedin.com/in/ilaparka/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+      </p>
+    </main>
+
+    <footer class="legal-footer">
+      <span class="tagline">Meridian — an internal tool for finding the best time to talk.</span>
+      <nav>
+        <a href="/about.html">About</a>
+        <a href="/credits.html">Tech stack</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="https://www.linkedin.com/in/ilaparka/" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="Contact the author on LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.27 2.38 4.27 5.47v6.27zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+      </nav>
+    </footer>
+  </body>
+</html>
